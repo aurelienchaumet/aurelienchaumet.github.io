@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bureau enfant – fabrication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier, précis, calme — un dossier qu'on pose sur l'établi
+   IDEA: le croquis au crayon sur papier bleuté, devenu plan de fabrication
+   PICTURE: le bureau en 3D éclatée, manipulable, chaque pièce numérotée
+   COLOUR and TYPE: papier bleuté, graphite, pin clair, rouge trait de scie ; Space Grotesk + Inter
+   LAYOUT: bandeau titre + chiffres, 3D pleine largeur, puis plans, nomenclature, cotes, achats, montage */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7edf3,#0f161d);--paper:light-dark(#f6f8fb,#17212b);--ink:light-dark(#1d2731,#e4eaf0);
+--mute:light-dark(#566573,#9aa9b6);--line:light-dark(#c3ced9,#2c3a47);--pine:#e8c387;--pineInk:#4a3412;
+--ply:#d8ccb4;--cut:light-dark(#c3402c,#ff7a63);--acc:light-dark(#1f5f8b,#7fb6dd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:clamp(22px,3vw,28px);margin-top:.2em}h3{font-size:17px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 18px}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:8px}
+.kpi b{display:block;font:600 clamp(22px,3vw,28px)/1.1 "Space Grotesk",sans-serif}.kpi span{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--paper);border-block:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+nav a:hover{border-color:var(--acc)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px)}
+#viewer{position:relative;height:clamp(380px,62vh,620px);border-radius:12px;overflow:hidden;touch-action:none;background:light-dark(#eef2f6,#121b23)}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.ctrls label{font-size:14px;color:var(--mute)}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--acc);height:44px}
+button{font:500 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--acc);outline:none}button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+#info{margin-top:10px;min-height:48px;font-size:15px}
+#info .t{font-weight:600}#info .s{color:var(--mute)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.scroll{overflow-x:auto}
+.board{margin:0 0 22px}.board h3{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.board h3 span{color:var(--mute);font:400 14px Inter,sans-serif}
+.board svg{display:block;width:100%;min-width:620px;height:auto}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}td.n{font-weight:600;white-space:nowrap}td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover{background:light-dark(#eaf0f6,#1c2834)}tr.res td{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--pine);color:var(--pineInk);white-space:nowrap}.tag.c{background:var(--ply)}
+ol.steps{padding-left:1.3em;margin:0}ol.steps li{margin:0 0 12px;padding-left:4px}ol.steps b{font-weight:600}
+ul.chk{list-style:none;padding:0;margin:0}ul.chk li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+ul.chk li span:last-child{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.warn{border-left:3px solid var(--cut);padding:4px 0 4px 14px;margin:0 0 12px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:12px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Bureau enfant : dossier de fabrication</h1>
+<p class="lead">Bureau en pin massif 18 mm : caisson à trois tiroirs à gauche et étagère déco au-dessus. Les façades affleurent le plateau, parce que le caisson est reculé de 1,8 cm. Toutes les cotes sont en centimètres et ont été vérifiées sans collision entre pièces.</p>
+<div class="kpis">
+<div class="kpi"><b>120 × 60 × 135</b><span>largeur × profondeur × hauteur</span></div>
+<div class="kpi"><b>75 cm</b><span>hauteur du plateau</span></div>
+<div class="kpi"><b>5 tablettes</b><span>pin 18 mm, 200 cm de long</span></div>
+<div class="kpi"><b>100,50 €</b><span>bois massif (hors contreplaqué)</span></div>
+</div>
+</div></header>
+<nav class="scroll" aria-label="Sections">
+<a href="#vue-3d">Vue 3D</a><a href="#decoupe">Plans de découpe</a><a href="#nomenclature">Nomenclature</a><a href="#cotes">Cotes de montage</a><a href="#achats">Achats</a><a href="#montage">Montage</a><a href="#attention">Points d'attention</a>
+</nav>
+
+<section class="band" id="vue-3d"><div class="wrap">
+<h2>Vue éclatée</h2>
+<p class="lead">Fais tourner le bureau avec un doigt ou la souris, zoome en pinçant ou à la molette, et touche une pièce pour voir son numéro, ses cotes et sa planche.</p>
+<div class="card">
+<div id="viewer" role="img" aria-label="Modèle 3D du bureau en vue éclatée"></div>
+<div class="ctrls">
+<label for="ex">Éclatement</label><input id="ex" type="range" min="0" max="100" value="70">
+<button id="nb" aria-pressed="true">Numéros</button>
+</div>
+<div class="ctrls" role="group" aria-label="Points de vue">
+<button data-v="iso">3/4</button><button data-v="face">Face</button><button data-v="side">Côté</button><button data-v="top">Dessus</button><button data-v="back">Arrière</button>
+</div>
+<div id="info"><span class="s">Aucune pièce sélectionnée.</span></div>
+</div>
+</div></section>
+
+<section class="band" id="decoupe" style="background:var(--paper)"><div class="wrap">
+<h2>Plans de découpe</h2>
+<p class="lead">Les plans comptent un trait de scie de 3 mm. Sur les planches 1 et 2, tronçonne d'abord en travers. Sur les planches 3 à 5, refends d'abord en bandes dans la longueur, puis tronçonne chaque bande. Sur petit écran, fais glisser les plans sur le côté.</p>
+<div class="legend"><span><i class="sw" style="background:var(--pine)"></i>pièce</span><span><i class="sw" style="background:light-dark(#d3dbe3,#26333f)"></i>chute</span><span><i class="sw" style="background:transparent;border:2px dashed var(--cut)"></i>à refendre ensuite</span></div>
+<div id="boards"></div>
+</div></section>
+
+<section class="band" id="nomenclature"><div class="wrap">
+<h2>Nomenclature : 36 pièces</h2>
+<p class="lead">Touche une ligne pour voir la pièce dans la vue 3D. Les numéros 14 et 15 sont des intercalaires en réserve, si tu veux plus de cases.</p>
+<div class="card"><table class="stack" id="tab"><thead><tr><th>N°</th><th>Pièce</th><th>Dimensions</th><th>Matière</th><th>Provenance</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="cotes" style="background:var(--paper)"><div class="wrap">
+<h2>Cotes de montage</h2>
+<div class="grid2">
+<div class="card"><h3>Caisson et tiroirs (hauteurs depuis le sol)</h3>
+<table class="stack"><thead><tr><th>Élément</th><th>Bas</th><th>Haut</th></tr></thead><tbody>
+<tr><td>Façade 5 (grand tiroir)</td><td class="d">1</td><td class="d">34,3</td></tr>
+<tr><td>Façade 6 (milieu)</td><td class="d">34,6</td><td class="d">53,6</td></tr>
+<tr><td>Façade 7 (haut)</td><td class="d">53,9</td><td class="d">72,9</td></tr>
+<tr><td>Caisse grand tiroir</td><td class="d">3</td><td class="d">32</td></tr>
+<tr><td>Caisse tiroir milieu</td><td class="d">36</td><td class="d">52</td></tr>
+<tr><td>Caisse tiroir haut</td><td class="d">54,5</td><td class="d">70,5</td></tr>
+<tr><td>Dessous du plateau</td><td class="d">73,2</td><td class="d">—</td></tr>
+</tbody></table>
+<p class="note">Fixe les coulisses à mi-hauteur de chaque caisse, soit environ 17,5 / 44 / 62,5 cm du sol, avec leur avant aligné sur l'avant du caisson. Il y a 3 mm de jeu entre les façades. Chaque caisse fait 33,8 de large pour un vide de 36,4, ce qui laisse 1,3 cm par coulisse.</p></div>
+<div class="card"><h3>Étagère et implantation</h3>
+<ul class="chk">
+<li><span>Hauteur libre sous la tablette du milieu</span><span>28,2</span></li>
+<li><span>Hauteur libre au-dessus</span><span>28,2</span></li>
+<li><span>Case gauche (largeur intérieure)</span><span>28</span></li>
+<li><span>Case centrale</span><span>56,8</span></li>
+<li><span>Case droite</span><span>28</span></li>
+<li><span>Profondeur de l'étagère</span><span>15</span></li>
+<li><span>Côtés 2 et 3 du caisson (profondeur)</span><span>58,2</span></li>
+<li><span>Recul du caisson par rapport à l'avant du plateau</span><span>1,8</span></li>
+<li><span>Traverse basse 36 : à plat au sol, à l'avant</span><span>7 de large</span></li>
+</ul>
+<p class="note">L'étagère se pose sur le plateau, contre le mur. Les côtés 2, 3 et 4 sont alignés sur l'arrière du plateau.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="achats"><div class="wrap">
+<h2>Liste d'achats</h2>
+<div class="grid2">
+<div class="card"><h3>Bois</h3><ul class="chk">
+<li><span>2 × tablette pin 2000 × 600 × 18</span><span>2 × 25,00 €</span></li>
+<li><span>1 × tablette pin 2000 × 500 × 18</span><span>20,90 €</span></li>
+<li><span>1 × tablette pin 2000 × 400 × 18</span><span>16,80 €</span></li>
+<li><span>1 × tablette pin 2000 × 300 × 18</span><span>12,80 €</span></li>
+<li><span>1 × contreplaqué 5 mm, environ 250 × 122</span><span>prix à voir</span></li>
+</ul><p class="note">Prix relevés en magasin, hors éco-participation. Le contreplaqué donne tout juste les pièces 31 à 35.</p></div>
+<div class="card"><h3>Quincaillerie et finition</h3><ul class="chk">
+<li><span>Coulisses à billes, sortie totale, 550 mm</span><span>3 paires</span></li>
+<li><span>Poignées ou boutons</span><span>3</span></li>
+<li><span>Vis à bois 4 × 40 et 4 × 50, colle à bois</span><span>1 lot</span></li>
+<li><span>Petites équerres (plateau, côté droit)</span><span>4 à 6</span></li>
+<li><span>Équerres ou fixations murales pour l'étagère</span><span>2</span></li>
+<li><span>Patins feutre</span><span>4</span></li>
+<li><span>Vitrificateur en phase aqueuse, norme EN 71-3</span><span>0,5 L</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="montage" style="background:var(--paper)"><div class="wrap">
+<h2>Ordre de montage</h2>
+<div class="card"><ol class="steps">
+<li><b>Acheter les coulisses avant de couper.</b> Vérifie leur épaisseur : avec 12,7 mm, les tiroirs font 33,8 cm de large. Si elles font autre chose, recalcule les pièces 18, 19, 22, 23, 26, 27 et 31 à 33.</li>
+<li><b>Mesurer les vraies planches</b>, débiter selon les plans, puis poncer les chants.</li>
+<li><b>Caisson</b> : relie les côtés 2 et 3 avec les traverses hautes 29 (avant) et 30 (arrière), puis la traverse basse 36 posée à plat. Visse le dos 34 et vérifie l'équerrage : les diagonales doivent être égales.</li>
+<li><b>Coulisses côté caisson</b>, aux hauteurs du tableau. Commence par le bas.</li>
+<li><b>Structure</b> : pose le côté droit 4 et le renfort arrière 28, puis le plateau 1, vissé par en dessous à travers les traverses et avec des équerres sur le côté 4.</li>
+<li><b>Tiroirs</b> : assemble chaque caisse (côtés, devant et arrière intérieurs), visse le fond en dessous, monte les coulisses, puis glisse-les en place.</li>
+<li><b>Façades</b> : fixe-les par l'intérieur des caisses en réglant le jeu de 3 mm avec des cales, puis pose les poignées.</li>
+<li><b>Étagère</b> : assemble les côtés 10 et 11, les tablettes 8 et 9, les intercalaires 12 et 13 et le dos 35. Visse-la sur le plateau par en dessous, puis fixe-la au mur.</li>
+<li><b>Finition</b> : arrondis les angles du plateau, ponce au grain 120 puis 180, et applique deux couches de vitrificateur.</li>
+</ol></div>
+</div></section>
+
+<section class="band" id="attention"><div class="wrap">
+<h2>Points d'attention</h2>
+<div class="grid2">
+<div><p class="warn"><b>Le tiroir du haut est 1 cm plus bas que le centre de sa façade.</b> C'est voulu : il passe ainsi 9 mm sous les traverses 29 et 30.</p>
+<p class="warn"><b>Le fil du bois</b> doit être vertical sur les côtés et horizontal sur le plateau, les tablettes et les façades. Les plans respectent ce sens.</p></div>
+<div><p class="warn"><b>Les intercalaires</b> sortent d'une bande de 19 cm : il faut les refendre à 15 cm.</p>
+<p class="warn"><b>Le pin est tendre.</b> Le vitrificateur protège le plateau des marques de stylo, et l'étagère fixée au mur ne peut pas basculer.</p></div>
+</div>
+<footer class="wrap" style="margin-top:24px">Dossier établi d'après le croquis et la liste de pièces d'origine. Les cotes sont théoriques : mesure toujours avant de couper.</footer>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const PL={P1:'Planche 1 · 200×60',P2:'Planche 2 · 200×60',P3:'Planche 3 · 200×50',P4:'Planche 4 · 200×40',P5:'Planche 5 · 200×30',CTP:'Contreplaqué 5 mm'};
+const P=[
+[1,'Plateau','120 × 60','P1',0,120,73.2,75,0,60,0,35,0],
+[2,'Côté gauche caisson','73,2 × 58,2','P1',0,1.8,0,73.2,0,58.2,-25,0,0],
+[3,'Côté intérieur caisson','73,2 × 58,2','P2',38.2,40,0,73.2,0,58.2,14,0,0],
+[4,'Côté droit bureau','73,2 × 60','P2',118.2,120,0,73.2,0,60,25,0,0],
+[5,'Façade grand tiroir','40 × 33,3','P2',0,40,1,34.3,58.2,60,0,0,80],
+[6,'Façade tiroir milieu','40 × 19','P2',0,40,34.6,53.6,58.2,60,0,0,80],
+[7,'Façade tiroir haut','40 × 19','P3',0,40,53.9,72.9,58.2,60,0,0,80],
+[8,'Tablette haute étagère','116,4 × 15','P3',1.8,118.2,133.2,135,0,15,0,95,0],
+[9,'Tablette milieu étagère','116,4 × 15','P3',1.8,118.2,103.2,105,0,15,0,62,0],
+[10,'Côté gauche étagère','60 × 15','P3',0,1.8,75,135,0,15,-18,72,0],
+[11,'Côté droit étagère','60 × 15','P3',118.2,120,75,135,0,15,18,72,0],
+[12,'Intercalaire','28,2 × 15','P3',29.8,31.6,105,133.2,0,15,0,78,0],
+[13,'Intercalaire','28,2 × 15','P3',88.4,90.2,105,133.2,0,15,0,78,0],
+[14,'Intercalaire (réserve)','28,2 × 15','P3'],
+[15,'Intercalaire (réserve)','28,2 × 15','P3'],
+[16,'Côté gauche tiroir haut','55 × 16','P4',3.1,4.9,54.5,70.5,3.2,58.2,-7,0,48],
+[17,'Côté droit tiroir haut','55 × 16','P4',35.1,36.9,54.5,70.5,3.2,58.2,7,0,48],
+[18,'Devant intérieur tiroir haut','30,2 × 16','P4',4.9,35.1,54.5,70.5,56.4,58.2,0,0,60],
+[19,'Arrière tiroir haut','30,2 × 16','P4',4.9,35.1,54.5,70.5,3.2,5,0,0,36],
+[20,'Côté gauche tiroir milieu','55 × 16','P4',3.1,4.9,36,52,3.2,58.2,-7,0,48],
+[21,'Côté droit tiroir milieu','55 × 16','P4',35.1,36.9,36,52,3.2,58.2,7,0,48],
+[22,'Devant intérieur tiroir milieu','30,2 × 16','P4',4.9,35.1,36,52,56.4,58.2,0,0,60],
+[23,'Arrière tiroir milieu','30,2 × 16','P4',4.9,35.1,36,52,3.2,5,0,0,36],
+[24,'Côté gauche grand tiroir','55 × 29','P5',3.1,4.9,3,32,3.2,58.2,-7,0,48],
+[25,'Côté droit grand tiroir','55 × 29','P5',35.1,36.9,3,32,3.2,58.2,7,0,48],
+[26,'Devant intérieur grand tiroir','30,2 × 29','P5',4.9,35.1,3,32,56.4,58.2,0,0,60],
+[27,'Arrière grand tiroir','30,2 × 29','P5',4.9,35.1,3,32,3.2,5,0,0,36],
+[28,'Renfort arrière','78,2 × 7','P4',40,118.2,66.2,73.2,0,1.8,0,0,-18],
+[29,'Traverse haute avant caisson','36,4 × 7','P4',1.8,38.2,71.4,73.2,51.2,58.2,0,16,12],
+[30,'Traverse haute arrière caisson','36,4 × 7','P4',1.8,38.2,71.4,73.2,0,7,0,16,-12],
+[31,'Fond grand tiroir','33,8 × 55','CTP',3.1,36.9,2.5,3,3.2,58.2,0,-4,48],
+[32,'Fond tiroir milieu','33,8 × 55','CTP',3.1,36.9,35.5,36,3.2,58.2,0,-4,48],
+[33,'Fond tiroir haut','33,8 × 55','CTP',3.1,36.9,54,54.5,3.2,58.2,0,-4,48],
+[34,'Dos caisson','40 × 73,2','CTP',0,40,0,73.2,-0.5,0,0,0,-32],
+[35,'Dos étagère','120 × 60','CTP',0,120,75,135,-0.5,0,0,72,-28],
+[36,'Traverse basse caisson (à plat)','36,4 × 7','P4',1.8,38.2,0,1.8,51.2,58.2,0,-6,14]
+];
+const BOARDS=[
+{k:'P1',L:200,W:60,price:'25,00 €',r:[[1,0,0,120,60],[2,120.3,0,73.2,58.2]],rip:[]},
+{k:'P2',L:200,W:60,price:'25,00 €',r:[[3,0,0,73.2,58.2],[4,73.5,0,73.2,60],[5,147,0,40,33.3],[6,147,33.6,40,19]],rip:[]},
+{k:'P3',L:200,W:50,price:'20,90 €',r:[[8,0,0,116.4,15],[10,116.7,0,60,15],[9,0,15.3,116.4,15],[11,116.7,15.3,60,15],[7,0,30.6,40,19],[12,40.3,30.6,28.2,15],[13,68.8,30.6,28.2,15],[14,97.3,30.6,28.2,15],[15,125.8,30.6,28.2,15]],rip:[[40.3,30.6,113.7,19]]},
+{k:'P4',L:200,W:40,price:'16,80 €',r:[[16,0,0,55,16],[17,55.3,0,55,16],[20,110.6,0,55,16],[18,165.9,0,30.2,16],[21,0,16.3,55,16],[19,55.3,16.3,30.2,16],[22,85.8,16.3,30.2,16],[23,116.3,16.3,30.2,16],[28,0,32.6,78.2,7],[29,78.5,32.6,36.4,7],[30,115.2,32.6,36.4,7],[36,151.9,32.6,36.4,7]],rip:[]},
+{k:'P5',L:200,W:30,price:'12,80 €',r:[[24,0,0,55,29],[25,55.3,0,55,29],[26,110.6,0,30.2,29],[27,141.1,0,30.2,29]],rip:[]}
+];
+const byId=Object.fromEntries(P.map(p=>[p[0],p]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const S=3.6,pad=6;
+document.getElementById('boards').innerHTML=BOARDS.map(b=>{
+const w=b.L*S,h=b.W*S;
+const pieces=b.r.map(([id,x,y,pw,ph])=>{
+const X=pad+x*S,Y=pad+y*S,PW=pw*S,PH=ph*S,p=byId[id];
+const small=PH<40||PW<80;
+const lab=small?`<text x="${X+PW/2}" y="${Y+PH/2}" text-anchor="middle" dominant-baseline="central" font-size="${PH<30?11:13}" font-weight="600" fill="#4a3412">${id}${PW>150?' · '+esc(p[2]):''}</text>`
+:`<text x="${X+PW/2}" y="${Y+PH/2-9}" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="600" fill="#4a3412">${id}</text><text x="${X+PW/2}" y="${Y+PH/2+11}" text-anchor="middle" dominant-baseline="central" font-size="12" fill="#6b4e1f">${esc(p[2])}</text>`;
+return `<g class="pc" data-id="${id}" style="cursor:pointer"><rect x="${X}" y="${Y}" width="${PW}" height="${PH}" fill="#e8c387" stroke="#8a6a35" stroke-width="1" rx="2"/>${lab}</g>`}).join('');
+const rips=b.rip.map(([x,y,rw,rh])=>`<rect x="${pad+x*S}" y="${pad+y*S}" width="${rw*S}" height="${rh*S}" style="fill:none;stroke:var(--cut)" stroke-dasharray="5 4" stroke-width="1.5"/>`).join('');
+return `<div class="board"><h3>${PL[b.k]}<span>${b.price}</span></h3><div class="scroll"><svg viewBox="0 0 ${w+pad*2} ${h+pad*2}" role="img" aria-label="${PL[b.k]}"><rect x="${pad}" y="${pad}" width="${w}" height="${h}" style="fill:light-dark(#d3dbe3,#26333f);stroke:var(--line)" rx="3"/>${pieces}${rips}</svg></div></div>`}).join('')+
+'<p class="note">Planche 1 et pièce 3 de la planche 2 : refends les côtés 2 et 3 à 58,2 cm (la bande de 1,5 cm part en chute). Planche 3 : les intercalaires 12 à 15 sortent de la bande de 19 cm et se refendent à 15. Planche 5 : la bande de 29 cm laisse 1 cm de chute.</p>';
+
+const tb=document.querySelector('#tab tbody');
+tb.innerHTML=P.map(p=>`<tr data-id="${p[0]}" class="${p.length<5?'res':''}"><td class="n">${p[0]}</td><td>${esc(p[1])}</td><td class="d">${esc(p[2])}</td><td><span class="tag ${p[3]==='CTP'?'c':''}">${p[3]==='CTP'?'CTP 5 mm':'Pin 18 mm'}</span></td><td>${esc(PL[p[3]])}</td></tr>`).join('');
+
+const info=document.getElementById('info');
+function showInfo(p){info.innerHTML=p?`<div class="t">N° ${p[0]} · ${esc(p[1])}</div><div class="s">${esc(p[2])} cm · ${esc(PL[p[3]])}</div>`:'<span class="s">Aucune pièce sélectionnée.</span>';}
+
+let select=()=>{};
+if(window.THREE){
+const box=document.getElementById('viewer');
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(r.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,1,4000);
+const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.enableDamping=true;
+const TGT=new THREE.Vector3(60,75,40);ctl.target.copy(TGT);
+const VIEWS={iso:[240,200,270],face:[60,80,330],side:[-300,90,40],top:[60,380,45],back:[-120,160,-260]};
+const setView=v=>{cam.position.set(...VIEWS[v]);ctl.target.copy(TGT);ctl.update();};setView('iso');
+sc.add(new THREE.AmbientLight(0xffffff,.62));
+const d1=new THREE.DirectionalLight(0xffffff,.55);d1.position.set(150,260,220);sc.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,.25);d2.position.set(-180,90,-120);sc.add(d2);
+const meshes=[],sprites=[];
+function spr(n){const c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');
+g.fillStyle='#fff';g.beginPath();g.arc(48,48,40,0,7);g.fill();g.lineWidth=5;g.strokeStyle='#8a6a35';g.stroke();
+g.fillStyle='#3b2a0e';g.font='600 40px Inter,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(n,48,51);
+const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(7,7,1);s.renderOrder=9;return s;}
+P.filter(p=>p.length>5).forEach(p=>{const[,, ,pl,x0,x1,y0,y1,z0,z1,ex,ey,ez]=p;
+const geo=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),base=pl==='CTP'?0xd8ccb4:0xe8c387;
+const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:base}));
+m.userData={p,base,c:new THREE.Vector3((x0+x1)/2,(y0+y1)/2,(z0+z1)/2),e:new THREE.Vector3(ex,ey,ez)};
+m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x5a4320,transparent:true,opacity:.55})));
+sc.add(m);meshes.push(m);const s=spr(p[0]);sc.add(s);sprites.push(s);});
+let k=.7;const place=()=>meshes.forEach((m,i)=>{m.position.copy(m.userData.c).addScaledVector(m.userData.e,k);sprites[i].position.copy(m.position);});place();
+const ex=document.getElementById('ex');ex.addEventListener('input',()=>{k=ex.value/100;place();});
+const nb=document.getElementById('nb');nb.addEventListener('click',()=>{const on=nb.getAttribute('aria-pressed')!=='true';nb.setAttribute('aria-pressed',on);sprites.forEach(s=>s.visible=on);});
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+let sel=null;
+select=id=>{if(sel)sel.material.color.setHex(sel.userData.base);sel=meshes.find(m=>m.userData.p[0]===id)||null;if(sel)sel.material.color.setHex(0xf0997b);showInfo(byId[id]);};
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();let dn=null;
+r.domElement.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];});
+r.domElement.addEventListener('pointerup',e=>{if(!dn)return;const far=Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6;dn=null;if(far)return;
+const b=r.domElement.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);
+ray.setFromCamera(mv,cam);const h=ray.intersectObjects(meshes,false);
+if(h.length)select(h[0].object.userData.p[0]);else{if(sel)sel.material.color.setHex(sel.userData.base);sel=null;showInfo(null);}});
+const size=()=>{const w=box.clientWidth,h=box.clientHeight;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();};
+const ro=new ResizeObserver(size);ro.observe(box);size();
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(sc,cam);})();
+}else{document.getElementById('viewer').innerHTML='<p style="padding:20px">La vue 3D n\'a pas pu se charger. Le reste du dossier reste valable.</p>';}
+
+const goto=id=>{select(id);if(!byId[id]||byId[id].length<5){showInfo(byId[id]);}document.getElementById('vue-3d').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+tb.addEventListener('click',e=>{const tr=e.target.closest('tr');if(tr)goto(+tr.dataset.id);});
+document.getElementById('boards').addEventListener('click',e=>{const g=e.target.closest('.pc');if(g)goto(+g.dataset.id);});
+}
+</script>
+</body>
+</html>
